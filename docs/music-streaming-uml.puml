@@ -1,0 +1,68 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class User {
+  -userId: String
+  -name: String
+  -email: String
+  -followedArtists: List<Artist>
+}
+
+class PremiumUser {
+  -planType: String
+  -expiryDate: LocalDate
+}
+
+class Artist {
+  -artistId: String
+  -name: String
+  -genre: String
+  -followers: List<User>
+}
+
+class Song {
+  -songId: String
+  -title: String
+  -genre: String
+  -duration: int
+  -playCount: int
+}
+
+class Album {
+  -albumId: String
+  -title: String
+  -releaseDate: LocalDate
+}
+
+class Playlist {
+  -playlistId: String
+  -name: String
+  -songs: List<Song>
+}
+
+class MusicPlayer <<Singleton>>
+interface PlayerObserver <<Observer>>
+interface PlaylistFactory <<Factory>>
+interface RecommendationStrategy <<Strategy>>
+class RecommendationService
+class UserPlaylistFactory
+class AutoPlaylistFactory
+class GenreBasedStrategy
+class ArtistBasedStrategy
+class CollaborativeFilteringStrategy
+
+PremiumUser --|> User
+Artist "1" -- "*" Song
+Album "1" -- "*" Song
+User "*" -- "*" Artist : follows
+Playlist "1" -- "*" Song
+User "1" -- "*" Playlist : creates
+
+MusicPlayer ..> PlayerObserver
+RecommendationService ..> RecommendationStrategy
+PlaylistFactory <|.. UserPlaylistFactory
+PlaylistFactory <|.. AutoPlaylistFactory
+RecommendationStrategy <|.. GenreBasedStrategy
+RecommendationStrategy <|.. ArtistBasedStrategy
+RecommendationStrategy <|.. CollaborativeFilteringStrategy
+@enduml
